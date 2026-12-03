@@ -22,7 +22,7 @@ for arch in arm64 x86_64; do
         -framework CoreGraphics -framework Foundation -lobjc -o "$out/HanJian-$arch"
 done
 xcrun lipo -create "$out/HanJian-arm64" "$out/HanJian-x86_64" -output "$executable"
-xcrun lipo -verify_arch arm64 x86_64 "$executable"
+xcrun lipo "$executable" -verify_arch arm64 x86_64
 cp src/macos/Info.plist "$app/Contents/Info.plist"
 plutil -replace CFBundleShortVersionString -string "$version" "$app/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$version" "$app/Contents/Info.plist"
