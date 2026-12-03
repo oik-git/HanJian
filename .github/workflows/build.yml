@@ -33,8 +33,3 @@ jobs:
         run: python3 tools/build_dictionary.py --check
       - name: Build, verify the signature, and run native tests
         run: bash tools/build_macos.sh --test
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macOS-Universal
-          path: dist/*.zip
-          if-no-files-found: error

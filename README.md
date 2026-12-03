@@ -4,11 +4,12 @@
 
 ## 下载
 
-按系统选择 1.1.0 版，解压后即可使用。
+Windows 用户可下载 1.1.0 便携版，解压后即可使用。
 
 - [Windows 64 位便携版](https://github.com/oik-git/HanJian/releases/download/v1.1.0/HanJian-1.1.0-Windows-x64.zip)
 - [Windows 32 位便携版](https://github.com/oik-git/HanJian/releases/download/v1.1.0/HanJian-1.1.0-Windows-x86.zip)
-- [macOS 通用版（Intel 和 Apple 芯片）](https://github.com/oik-git/HanJian/releases/download/v1.1.0/HanJian-1.1.0-macOS-Universal.zip)
+
+macOS 版暂时仅提供源码，可按 [macOS 构建说明](#macos) 自行构建。
 
 [查看最新版本和发行说明](https://github.com/oik-git/HanJian/releases/latest)
 
@@ -17,7 +18,7 @@
 | 系统 | 启动 | 修改全局快捷键 |
 | --- | --- | --- |
 | Windows | 解压便携包，双击 `HanJian.exe`。保留旁边的 `HanJian.dat`。 | 双击托盘的「简」→「录制新快捷键」→ 按下新组合 →「应用快捷键」。 |
-| macOS | 解压并把「简键.app」放入「应用程序」。首次使用全局转换时，在系统的「辅助功能」设置中允许简键。 | 菜单栏「简」→「设置与手动转换」→「录入新快捷键…」→ 按下新组合 →「应用快捷键」。 |
+| macOS | 将自行构建的「简键.app」放入「应用程序」。首次使用全局转换时，在系统的「辅助功能」设置中允许简键。 | 菜单栏「简」→「设置与手动转换」→「录入新快捷键…」→ 按下新组合 →「应用快捷键」。 |
 
 例如要改为 **Ctrl+Shift+8**，在录制时按住 Ctrl 和 Shift，再按键盘顶排的 8。新组合会先显示在窗口里。按 Esc 可以取消录制，应用成功后会记住设置，下次启动继续使用。如果新组合已被占用，原有快捷键继续生效。
 
@@ -61,7 +62,7 @@ bash tools/build_macos.sh --test
 - `tests/` 包含设置、剪贴板和词典回归测试。
 - `data/` 包含打包词典和 Windows 的默认设置。`third_party/opencc/` 记录词典来源、版本和校验方式。
 - `tools/` 包含构建脚本、词典生成器和图标生成器。`assets/` 中的 SVG 是图标源文件。
-- GitHub Actions 在推送、拉取请求或手动触发时构建三个包。通过后可在工作流的 Artifacts 中下载对应 ZIP。
+- GitHub Actions 在推送、拉取请求或手动触发时构建并测试 Windows 和 macOS 版本。工作流的 Artifacts 提供 Windows 32 位和 64 位 ZIP。
 
 ## 许可证
 
