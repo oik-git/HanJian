@@ -1,0 +1,31 @@
+#include <winver.h>
+
+1 ICON "hanjian.ico"
+1 24 "app.manifest"
+
+1 VERSIONINFO
+ FILEVERSION @VERSION_FIELDS@
+ PRODUCTVERSION @VERSION_FIELDS@
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Traditional Chinese to Simplified Chinese converter"
+            VALUE "FileVersion", "@VERSION@"
+            VALUE "InternalName", "HanJian"
+            VALUE "OriginalFilename", "HanJian.exe"
+            VALUE "ProductName", "HanJian"
+            VALUE "ProductVersion", "@VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

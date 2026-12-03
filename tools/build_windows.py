@@ -2,15 +2,52 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/windows"
 DATA = ROOT / "data"
 TARGETS = {"x64": "x86_64-windows-gnu", "x86": "x86-windows-gnu"}
+
+
+def windows_resources(out, version, arch):
+    parts = version.split(".")
+    if len(parts) != 3 or any(not re.fullmatch(r"0|[1-9][0-9]{0,4}", p) or int(p) > 65535 for p in parts):
+        raise ValueError("VERSION must be major.minor.patch with each component between 0 and 65535")
+    generated = out / "resources"
+    generated.mkdir(parents=True, exist_ok=True)
+    manifest = (SOURCE / "app.manifest.in").read_text(encoding="utf-8")
+    manifest = manifest.replace("@VERSION@", version).replace("@ARCH@", "amd64" if arch == "x64" else "x86")
+    (generated / "app.manifest").write_text(manifest, encoding="utf-8")
+    script = (SOURCE / "hanjian.rc.in").read_text(encoding="utf-8")
+    script = script.replace("@VERSION_FIELDS@", ", ".join([*parts, "0"])).replace("@VERSION@", version)
+    resource = generated / "hanjian.rc"
+    resource.write_text(script, encoding="utf-8")
+    shutil.copyfile(ROOT / "assets" / "hanjian.ico", generated / "hanjian.ico")
+    return resource
+
+
+def verify_packaged_version(exe, version):
+    # FileVersionInfo exposes the same text and numeric metadata used by Windows.
+    check = r"""
+        $ErrorActionPreference = 'Stop'
+        $v = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($env:HANJIAN_TEST_EXE)
+        $file = [version]::new($v.FileMajorPart, $v.FileMinorPart, $v.FileBuildPart, $v.FilePrivatePart)
+        $product = [version]::new($v.ProductMajorPart, $v.ProductMinorPart, $v.ProductBuildPart, $v.ProductPrivatePart)
+        if ($v.ProductName -cne 'HanJian' -or $v.OriginalFilename -cne 'HanJian.exe' -or
+            $v.InternalName -cne 'HanJian' -or $v.FileVersion -cne $env:HANJIAN_TEST_VERSION -or
+            $v.ProductVersion -cne $env:HANJIAN_TEST_VERSION -or
+            $file.ToString() -ne ($env:HANJIAN_TEST_VERSION + '.0') -or $file -ne $product) {
+            throw "Incorrect Windows version resource in $env:HANJIAN_TEST_EXE"
+        }
+    """
+    env = {**os.environ, "HANJIAN_TEST_EXE": str(exe), "HANJIAN_TEST_VERSION": version}
+    subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", check], check=True, env=env)
 
 
 def build(arch, zig, test):
@@ -29,7 +66,8 @@ def build(arch, zig, test):
         subprocess.run([*compiler, *flags, *args, "-o", output], cwd=ROOT, check=True)
 
     exe = package / "HanJian.exe"
-    sources = [SOURCE / name for name in ("main.c", "settings.c", "transaction.c", "convert.c", "hanjian.rc")]
+    sources = [SOURCE / name for name in ("main.c", "settings.c", "transaction.c", "convert.c")]
+    sources.append(windows_resources(out, version, arch))
     compile_to(exe, "-municode", "-Wl,--subsystem,windows", *sources, "-lshell32", *libs)
     files = {"HanJian.dat": DATA / "HanJian.dat", "settings.json": DATA / "settings.default.json",
              "使用说明.txt": ROOT / "docs/windows.txt", "LICENSE": ROOT / "LICENSE", "NOTICE": ROOT / "NOTICE"}
@@ -65,6 +103,12 @@ def build(arch, zig, test):
     with ZipFile(temp) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Failed archive integrity check")
+        if test:
+            with tempfile.TemporaryDirectory(dir=out) as extracted:
+                archive.extractall(extracted)
+                packed_exe = Path(extracted) / "HanJian" / "HanJian.exe"
+                verify_packaged_version(packed_exe, version)
+                subprocess.run([packed_exe, "--self-test"], check=True, timeout=20)
     os.replace(temp, dest)
     print(dest)
 

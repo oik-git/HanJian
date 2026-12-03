@@ -4,10 +4,12 @@
 
 ## 下载
 
-Windows 用户可下载 1.1.0 便携版，解压后即可使用。
+Windows 用户可下载 1.1.1 便携版，解压后即可使用。
 
-- [Windows 64 位便携版](https://github.com/oik-git/HanJian/releases/download/v1.1.0/HanJian-1.1.0-Windows-x64.zip)
-- [Windows 32 位便携版](https://github.com/oik-git/HanJian/releases/download/v1.1.0/HanJian-1.1.0-Windows-x86.zip)
+- [Windows 64 位便携版](https://github.com/oik-git/HanJian/releases/download/v1.1.1/HanJian-1.1.1-Windows-x64.zip)
+- [Windows 32 位便携版](https://github.com/oik-git/HanJian/releases/download/v1.1.1/HanJian-1.1.1-Windows-x86.zip)
+
+这个版本的两个 `HanJian.exe` 均未签名。签名状态、审核流程与剪贴板隐私见 [Code signing policy](CODE_SIGNING_POLICY.md)。
 
 macOS 版暂时仅提供源码，可按 [macOS 构建说明](#macos) 自行构建。
 
