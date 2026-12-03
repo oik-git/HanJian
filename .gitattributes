@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.dat binary
+*.ico binary
+*.icns binary
+# The dictionary generator checks the exact upstream files, including their line endings.
+third_party/opencc/** -text

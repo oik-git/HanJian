@@ -1,0 +1,12 @@
+HanJian.dat contains dictionary data from OpenCC, distributed in the
+opencc-python-reimplemented 0.1.7 release maintained by Yichen Huang.
+The dictionary data is distributed under the Apache License, Version 2.0.
+
+HanJian converts five upstream UTF-8 tables to indexed little-endian UTF-16.
+It selects the first translation listed for each entry, groups keys by
+dictionary and length, and writes the HJDICT01 binary format.
+
+OpenCC: https://github.com/BYVoid/OpenCC
+Pinned source release: https://pypi.org/project/opencc-python-reimplemented/0.1.7/
+Original attribution: OpenCC-NOTICE.txt
+License: Apache-2.0.txt

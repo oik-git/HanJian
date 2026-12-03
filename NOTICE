@@ -1,0 +1,7 @@
+HanJian (简键)
+Copyright 2026 HanJian contributors
+
+This product includes dictionary data developed by the OpenCC project and
+distributed with opencc-python-reimplemented 0.1.7. HanJian compiles five
+upstream text tables into its own read-only binary dictionary.
+The upstream notice and license are in licenses/.

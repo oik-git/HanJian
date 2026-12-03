@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>简键</title>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#137458"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="17,9.5 11,18"/>
+    <polyline points="15,13 27,13"/>
+    <polyline points="21,14 23,18.5"/>
+    <polyline points="36.5,9.5 31,18"/>
+    <polyline points="34.5,13 51,13"/>
+    <polyline points="44,14 46.5,18.5"/>
+    <polyline points="13.5,23 17,26.5"/>
+    <polyline points="12,31 12,53"/>
+    <polyline points="23,24 51,24 51,52.5 46.5,52.5"/>
+    <polyline points="23,31.5 40,31.5 40,46 23,46 23,31.5"/>
+    <polyline points="23.5,38.5 39.5,38.5"/>
+  </g>
+</svg>
